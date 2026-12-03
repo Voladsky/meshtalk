@@ -6,13 +6,13 @@ plugins {
 }
 
 android {
-    namespace = "com.offlinechat"
+    namespace = "com.meshtalk"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.offlinechat"
+        applicationId = "com.meshtalk"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

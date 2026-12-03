@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Чат без интернета</string>
+    <string name="app_name">Meshtalk</string>
 
     <string name="perm_title">Разрешения</string>
     <string name="perm_subtitle">Для поиска соседних телефонов и обмена сообщениями без интернета приложению нужен доступ:</string>
@@ -33,6 +33,6 @@
     <string name="notif_channel_messages">Сообщения</string>
     <string name="notif_channel_service">Соединение</string>
     <string name="notif_peer_fallback">Собеседник</string>
-    <string name="service_notification_title">Чат без интернета</string>
+    <string name="service_notification_title">Meshtalk</string>
     <string name="service_notification_text">Поиск собеседников и приём сообщений</string>
 </resources>
