@@ -1,0 +1,38 @@
+<resources>
+    <string name="app_name">Чат без интернета</string>
+
+    <string name="perm_title">Разрешения</string>
+    <string name="perm_subtitle">Для поиска соседних телефонов и обмена сообщениями без интернета приложению нужен доступ:</string>
+    <string name="perm_bluetooth_title">Bluetooth</string>
+    <string name="perm_bluetooth_desc">Обнаружение телефонов рядом и установка прямого соединения.</string>
+    <string name="perm_wifi_title">Wi‑Fi</string>
+    <string name="perm_wifi_desc">Прямая передача сообщений между телефонами в одной комнате.</string>
+    <string name="perm_location_title">Геолокация</string>
+    <string name="perm_location_desc">Нужна на Android 12 и ниже для поиска устройств рядом.</string>
+    <string name="perm_notifications_title">Уведомления</string>
+    <string name="perm_notifications_desc">Показывать входящее сообщение, когда приложение свёрнуто.</string>
+    <string name="perm_grant">Разрешить</string>
+    <string name="perm_retry">Повторить</string>
+    <string name="perm_open_settings">Открыть настройки</string>
+    <string name="perm_permanently_denied">Доступ запрещён навсегда. Включите разрешения в настройках системы.</string>
+
+    <string name="peers_title">Собеседники</string>
+    <string name="peers_empty">Пока никого рядом. Убедитесь, что у собеседника открыто приложение.</string>
+    <string name="peers_no_messages">Нет сообщений</string>
+    <string name="peers_online">в сети</string>
+    <string name="peers_offline">не в сети</string>
+
+    <string name="chat_title_fallback">Чат</string>
+    <string name="chat_back">Назад</string>
+    <string name="chat_input_hint">Сообщение</string>
+    <string name="chat_send">Отправить</string>
+    <string name="status_sending">отправляется</string>
+    <string name="status_delivered">доставлено</string>
+    <string name="status_failed">ошибка</string>
+
+    <string name="notif_channel_messages">Сообщения</string>
+    <string name="notif_channel_service">Соединение</string>
+    <string name="notif_peer_fallback">Собеседник</string>
+    <string name="service_notification_title">Чат без интернета</string>
+    <string name="service_notification_text">Поиск собеседников и приём сообщений</string>
+</resources>
