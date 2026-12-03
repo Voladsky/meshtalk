@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Подложка окна в стиле Frutiger Aero: тот же небо → аква градиент, что и в Compose-теме.
+     Убирает белую вспышку, пока не отрисовался первый кадр. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <gradient
+        android:angle="270"
+        android:startColor="#DDF5FF"
+        android:centerColor="#C2EDFF"
+        android:endColor="#D9FBEF"
+        android:type="linear" />
+</shape>

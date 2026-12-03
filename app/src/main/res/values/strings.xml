@@ -21,6 +21,17 @@
     <string name="peers_no_messages">Нет сообщений</string>
     <string name="peers_online">в сети</string>
     <string name="peers_offline">не в сети</string>
+    <string name="peers_nickname_action">Имя</string>
+    <string name="peers_rename_action">Переименовать</string>
+
+    <string name="nick_dialog_title_own">Ваше имя</string>
+    <string name="nick_dialog_title_peer">Имя собеседника</string>
+    <string name="nick_desc_own">Так вас видят собеседники рядом.</string>
+    <string name="nick_desc_peer">Отображается только на этом телефоне.</string>
+    <string name="nick_hint">Ник</string>
+    <string name="nick_save">Сохранить</string>
+    <string name="nick_cancel">Отмена</string>
+    <string name="nick_reset">Сбросить</string>
 
     <string name="chat_title_fallback">Чат</string>
     <string name="chat_back">Назад</string>

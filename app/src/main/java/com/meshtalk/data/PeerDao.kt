@@ -31,14 +31,21 @@ interface PeerDao {
     @Query("UPDATE peers SET isOnline = :online WHERE uuid = :uuid")
     suspend fun setOnline(uuid: String, online: Boolean)
 
+    /** Локальное переименование собеседника; null — вернуться к имени из HELLO. */
+    @Query("UPDATE peers SET localNickname = :name WHERE uuid = :uuid")
+    suspend fun setLocalNickname(uuid: String, name: String?)
+
     @Query("SELECT COUNT(*) FROM peers")
     suspend fun count(): Int
 
-    /** Список собеседников с последним сообщением и счётчиком непрочитанных. */
+    /**
+     * Список собеседников с последним сообщением и счётчиком непрочитанных.
+     * Имя — локальное переименование, если задано, иначе присланное в HELLO.
+     */
     @Query(
         """
         SELECT p.uuid AS uuid,
-               p.nickname AS nickname,
+               COALESCE(p.localNickname, p.nickname) AS nickname,
                p.isOnline AS isOnline,
                (SELECT m.text FROM messages m
                  WHERE m.chatUuid = p.uuid
@@ -49,7 +56,7 @@ interface PeerDao {
                (SELECT COUNT(*) FROM messages m
                  WHERE m.chatUuid = p.uuid AND m.isOutgoing = 0 AND m.isRead = 0) AS unreadCount
         FROM peers p
-        ORDER BY lastLamport IS NULL, lastLamport DESC, p.nickname ASC
+        ORDER BY lastLamport IS NULL, lastLamport DESC, nickname ASC
         """
     )
     fun observePeerList(): Flow<List<PeerListItem>>

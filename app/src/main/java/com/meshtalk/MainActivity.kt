@@ -1,6 +1,7 @@
 package com.meshtalk
 
 import android.content.Intent
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -10,6 +11,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
+import androidx.core.view.WindowCompat
 import com.meshtalk.transport.ConnectionService
 import com.meshtalk.transport.Notifications
 import com.meshtalk.ui.AppNavHost
@@ -25,6 +27,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        applySystemBarAppearance()
         pendingChatUuid.value = intent?.getStringExtra(Notifications.EXTRA_CHAT_UUID)
 
         setContent {
@@ -63,5 +66,14 @@ class MainActivity : ComponentActivity() {
 
     private fun startConnectionService() {
         ContextCompat.startForegroundService(this, Intent(this, ConnectionService::class.java))
+    }
+
+    /** Светлая «аэро»-подложка: тёмные системные иконки, и наоборот в тёмной теме. */
+    private fun applySystemBarAppearance() {
+        val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+            Configuration.UI_MODE_NIGHT_YES
+        val controller = WindowCompat.getInsetsController(window, window.decorView)
+        controller.isAppearanceLightStatusBars = !night
+        controller.isAppearanceLightNavigationBars = !night
     }
 }

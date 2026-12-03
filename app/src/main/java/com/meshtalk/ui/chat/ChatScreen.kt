@@ -1,6 +1,7 @@
 package com.meshtalk.ui.chat
 
 import android.app.Application
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,14 +30,17 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -44,7 +48,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.meshtalk.R
 import com.meshtalk.data.MessageEntity
+import com.meshtalk.data.displayName
 import com.meshtalk.protocol.DeliveryStatus
+import com.meshtalk.ui.components.NicknameDialog
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +60,7 @@ fun ChatScreen(chatUuid: String, onBack: () -> Unit) {
     val messages by screenModel.messages.collectAsStateWithLifecycle()
     val peer by screenModel.peer.collectAsStateWithLifecycle()
     var input by rememberSaveable { mutableStateOf("") }
+    var editPeerName by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
 
     LaunchedEffect(messages.size) {
@@ -63,19 +70,27 @@ fun ChatScreen(chatUuid: String, onBack: () -> Unit) {
     }
 
     Scaffold(
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
-                title = { Text(peer?.nickname ?: stringResource(R.string.chat_title_fallback)) },
+                title = { Text(peer?.displayName ?: stringResource(R.string.chat_title_fallback)) },
                 navigationIcon = {
                     TextButton(onClick = onBack) {
                         Text(stringResource(R.string.chat_back))
                     }
-                }
+                },
+                actions = {
+                    TextButton(onClick = { editPeerName = true }, enabled = peer != null) {
+                        Text(stringResource(R.string.peers_rename_action))
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.Transparent),
             )
         },
         bottomBar = {
             Surface(
-                tonalElevation = 2.dp,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.72f),
+                tonalElevation = 0.dp,
                 modifier = Modifier.navigationBarsPadding()
             ) {
                 Row(
@@ -119,6 +134,23 @@ fun ChatScreen(chatUuid: String, onBack: () -> Unit) {
             }
         }
     }
+
+    if (editPeerName && peer != null) {
+        NicknameDialog(
+            title = stringResource(R.string.nick_dialog_title_peer),
+            description = stringResource(R.string.nick_desc_peer),
+            initial = peer?.displayName ?: "",
+            onSave = {
+                screenModel.renamePeer(it)
+                editPeerName = false
+            },
+            onReset = {
+                screenModel.renamePeer(null)
+                editPeerName = false
+            },
+            onDismiss = { editPeerName = false },
+        )
+    }
 }
 
 @Composable
@@ -132,11 +164,14 @@ private fun MessageBubble(message: MessageEntity) {
             modifier = Modifier.widthIn(max = 300.dp),
             colors = CardDefaults.cardColors(
                 containerColor = if (outgoing) {
-                    MaterialTheme.colorScheme.primaryContainer
+                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.92f)
                 } else {
-                    MaterialTheme.colorScheme.surfaceVariant
-                }
-            )
+                    MaterialTheme.colorScheme.surface.copy(alpha = 0.74f)
+                },
+                // Явно: contentColorFor() не узнаёт цвет с альфой и вернул бы чёрный.
+                contentColor = MaterialTheme.colorScheme.onSurface,
+            ),
+            border = BorderStroke(1.dp, Color.White.copy(alpha = 0.65f)),
         ) {
             Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp)) {
                 Text(text = message.text, style = MaterialTheme.typography.bodyLarge)

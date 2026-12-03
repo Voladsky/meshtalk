@@ -5,7 +5,9 @@ import android.os.Build
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import java.util.UUID
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
@@ -35,5 +37,15 @@ class SettingsRepository(private val context: Context) {
             default
         }
         return Identity(uuid, nickname)
+    }
+
+    /** Текущий ник как поток — экран обновляется сразу после правки. */
+    val nickname: Flow<String> = context.settingsDataStore.data.map { it[nicknameKey] ?: "" }
+
+    /** Меняет собственный ник; собеседники узнают его из следующего HELLO. */
+    suspend fun setNickname(value: String) {
+        val trimmed = value.trim()
+        if (trimmed.isEmpty()) return
+        context.settingsDataStore.edit { it[nicknameKey] = trimmed }
     }
 }

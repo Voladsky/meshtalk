@@ -22,9 +22,20 @@ class ChatRepository(
 
     suspend fun markChatRead(chatUuid: String) = db.messageDao().markChatRead(chatUuid)
 
-    /** HELLO: регистрация собеседника и его актуального ника. */
-    suspend fun upsertPeer(uuid: String, nickname: String, online: Boolean = true) =
-        db.peerDao().upsert(PeerEntity(uuid = uuid, nickname = nickname, isOnline = online))
+    /**
+     * HELLO: регистрация собеседника и его актуального ника.
+     * Локальное переименование сохраняется — REPLACE не должен затирать его.
+     */
+    suspend fun upsertPeer(uuid: String, nickname: String, online: Boolean = true) {
+        val localNickname = db.peerDao().get(uuid)?.localNickname
+        db.peerDao().upsert(
+            PeerEntity(uuid = uuid, nickname = nickname, isOnline = online, localNickname = localNickname)
+        )
+    }
+
+    /** Локальное переименование собеседника (null — вернуть имя из HELLO). */
+    suspend fun renamePeer(uuid: String, localName: String?) =
+        db.peerDao().setLocalNickname(uuid, localName?.trim()?.takeIf { it.isNotEmpty() })
 
     suspend fun setPeerOnline(uuid: String, online: Boolean) = db.peerDao().setOnline(uuid, online)
 

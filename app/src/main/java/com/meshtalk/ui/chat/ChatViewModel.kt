@@ -41,4 +41,9 @@ class ChatViewModel(app: Application, private val chatUuid: String) : AndroidVie
             if (message != null) AppGraph.nearby.sendMessage(message)
         }
     }
+
+    /** Локальное переименование собеседника; null — вернуть имя из HELLO. */
+    fun renamePeer(name: String?) {
+        viewModelScope.launch { repository.renamePeer(chatUuid, name) }
+    }
 }

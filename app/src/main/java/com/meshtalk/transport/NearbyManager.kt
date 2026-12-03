@@ -112,6 +112,23 @@ class NearbyManager(
         scope.launch { uuids.forEach { repository.setPeerOnline(it, false) } }
     }
 
+    /**
+     * Рассылает свежий HELLO открытым соединениям — чтобы собеседники сразу увидели
+     * новый ник или переподхватили водяной знак после правки профиля.
+     */
+    fun refreshHello() {
+        scope.launch {
+            val identity = settings.ensureIdentity()
+            ownUuid = identity.uuid
+            ownNickname = identity.nickname
+            for (session in sessions.values.toList()) {
+                val peerUuid = session.peerUuid ?: continue
+                val lastReceivedSeq = repository.lastReceivedSeq(peerUuid)
+                sendFrame(session, HelloFrame(UUID.fromString(identity.uuid), identity.nickname, lastReceivedSeq))
+            }
+        }
+    }
+
     /** Отправка исходящего сообщения в уже открытое соединение; иначе останется SENDING до HELLO. */
     fun sendMessage(message: MessageEntity) {
         val session = sessions.values.firstOrNull { it.peerUuid == message.chatUuid } ?: return
